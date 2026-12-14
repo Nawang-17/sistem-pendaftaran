@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  var API_URL = "https://script.google.com/macros/s/AKfycbxsBqH9BaIGemFXtIycKdITDWXSLEcooni80-6-b20kLDJr7_jgYRlgdFDTFUIWKHq3Q/exec";
+  var API_URL = "https://ruangtumbuh-api.nawangaditiya9ft.workers.dev/;
 
   var form = document.getElementById("login-form");
   var email = document.getElementById("admin-email");
