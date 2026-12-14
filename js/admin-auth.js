@@ -31,8 +31,9 @@
 
       dashboard.hidden = false;
     })
-    .catch(function () {
+    .catch(function (error) {
+      console.error("Verifikasi sesi admin gagal:", error);
       sessionStorage.removeItem("ruangtumbuh_admin_token");
-      window.location.replace("login.html");
+      window.location.replace("login.html?error=verify");
     });
 }());

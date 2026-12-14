@@ -326,9 +326,6 @@ body.home-page[data-theme="dark"] .theme-control select { color: #e7eaf4; }
 .password-toggle { position: absolute; top: 50%; right: 12px; padding: 4px; transform: translateY(-35%); border: 0; color: #7058ca; background: transparent; font-size: 10px; font-weight: 700; cursor: pointer; }
 .login-submit { width: 100%; margin-top: 5px; }
 .login-message { margin: 0 0 13px; padding: 10px 12px; border: 1px solid #ead9a9; border-radius: 5px; color: #68572c; background: #fff8df; font-size: 10px; line-height: 1.6; }
-.login-api-note { margin-top: 21px; padding: 12px; border: 1px solid #ead9a9; border-radius: 5px; display: flex; align-items: flex-start; gap: 9px; color: #68572c; background: #fff8df; }
-.login-api-note > span { width: 16px; height: 16px; flex: 0 0 auto; border: 1px solid #b69a52; border-radius: 50%; display: grid; place-items: center; font-size: 10px; font-weight: 700; }
-.login-api-note p { margin: 0; font-size: 9px; line-height: 1.7; }
 .login-help { margin: 20px 0 0; color: #8a8e9c; font-size: 10px; text-align: center; }
 .login-footer { padding-top: 20px; color: #9599a6; font-size: 9px; text-align: center; }
 
