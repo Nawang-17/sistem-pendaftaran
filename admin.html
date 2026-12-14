@@ -10,7 +10,7 @@
 </head>
 <body class="admin-page">
   <header class="site-header"><nav class="nav container" aria-label="Navigasi utama"><a class="brand" href="index.html"><img src="assets/logo.png" alt="" width="42" height="42"><span>ruang<span class="brand-accent">tumbuh</span></span></a><a class="text-link text-link-dark" href="index.html">Lihat website ↗</a></nav></header>
-  <main class="admin-main container">
+  <main class="admin-main container" id="admin-content" hidden>
     <div class="admin-heading"><div><p class="eyebrow eyebrow-dark">PANEL PENGELOLA</p><h1>Peserta &amp; <span class="serif-italic">check-in.</span></h1><p>Kelola daftar pendaftar dan tandai kehadiran di hari acara.</p></div><div class="admin-actions"><label class="theme-control"><span aria-hidden="true">◐</span><span class="visually-hidden">Tema tampilan</span><select id="theme-select" aria-label="Pilih tema tampilan"><option value="light">Terang</option><option value="dark">Gelap</option><option value="system">Ikuti sistem</option></select></label><button class="button button-outline" type="button" id="export-csv">Unduh CSV <span aria-hidden="true">↓</span></button></div></div>
     <p class="theme-status" id="theme-status" role="status" aria-live="polite" hidden></p>
     <div class="demo-notice"><strong>Mode demo lokal</strong><span>Data hanya tersimpan di browser/perangkat ini. Panel ini tidak memiliki login dan bukan untuk mengelola data produksi.</span></div>
@@ -29,5 +29,6 @@
   <script src="js/config.js"></script>
   <script src="js/checkin.js"></script>
   <script src="js/theme.js"></script>
+  <script src="js/admin-auth.js"></script>
 </body>
 </html>
