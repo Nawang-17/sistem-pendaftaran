@@ -2,38 +2,67 @@
   "use strict";
 
   var API_URL = "https://ruangtumbuh-api.nawangaditiya9ft.workers.dev/";
-
-  var token = sessionStorage.getItem("ruangtumbuh_admin_token");
+  var TOKEN_KEY = "ruangtumbuh_admin_token";
   var dashboard = document.getElementById("admin-content");
 
-  if (!token) {
-    window.location.replace("login.html");
-    return;
+  function returnToLogin(error) {
+    console.error("Verifikasi sesi admin gagal:", error);
+    try {
+      sessionStorage.removeItem(TOKEN_KEY);
+    } catch (storageError) {
+      console.error("Gagal menghapus sesi admin:", storageError);
+    }
+    window.location.replace("login.html?error=verify");
   }
 
-  fetch(API_URL, {
-    method: "POST",
-    headers: {
-      "Content-Type": "text/plain;charset=utf-8"
-    },
-    body: JSON.stringify({
-      action: "verifyAdmin",
-      token: token
-    })
-  })
-    .then(function (response) {
-      return response.json();
-    })
-    .then(function (hasil) {
-      if (!hasil.berhasil) {
-        throw new Error("Sesi tidak valid.");
+  async function verifySession() {
+    var token;
+    try {
+      token = sessionStorage.getItem(TOKEN_KEY);
+    } catch (error) {
+      returnToLogin(error);
+      return;
+    }
+
+    if (!token) {
+      window.location.replace("login.html");
+      return;
+    }
+
+    try {
+      var response = await fetch(API_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "text/plain;charset=utf-8"
+        },
+        body: JSON.stringify({
+          action: "verifyAdmin",
+          token: token
+        })
+      });
+
+      var result;
+      try {
+        result = await response.json();
+      } catch (error) {
+        throw new Error("API tidak mengirim respons JSON yang dapat dibaca.");
+      }
+
+      if (!response.ok || !result || result.berhasil !== true) {
+        throw new Error(
+          result && result.pesan ? result.pesan : "Sesi admin tidak valid."
+        );
+      }
+
+      if (!dashboard) {
+        throw new Error("Elemen panel admin tidak ditemukan.");
       }
 
       dashboard.hidden = false;
-    })
-    .catch(function (error) {
-      console.error("Verifikasi sesi admin gagal:", error);
-      sessionStorage.removeItem("ruangtumbuh_admin_token");
-      window.location.replace("login.html?error=verify");
-    });
+    } catch (error) {
+      returnToLogin(error);
+    }
+  }
+
+  verifySession();
 }());
