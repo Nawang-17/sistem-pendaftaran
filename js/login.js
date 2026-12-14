@@ -29,10 +29,14 @@
     });
 
     var result;
+    var responseText = await response.text();
     try {
-      result = await response.json();
+      result = JSON.parse(responseText);
     } catch (error) {
-      throw new Error("API tidak mengirim respons JSON yang dapat dibaca.");
+      throw new Error(
+        "API mengembalikan HTTP " + response.status +
+        " tanpa JSON. Periksa route Worker dan URL deployment Apps Script."
+      );
     }
 
     if (!result || typeof result !== "object") {

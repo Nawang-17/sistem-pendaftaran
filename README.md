@@ -1,4 +1,4 @@
-# RuangTumbuh — Website Pendaftaran Seminar
+# Ruang Diskusi — Website Pendaftaran Seminar
 
 Website seminar sederhana dengan formulir pendaftaran, tiket digital, daftar peserta, dan check-in.
 

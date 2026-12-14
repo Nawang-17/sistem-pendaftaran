@@ -3,8 +3,8 @@
 
   var eventDate = new Date(2027, 6, 24, 9, 0, 0);
   var config = {
-    title: "RuangTumbuh: Berani Melangkah",
-    location: "Auditorium Cendekia, Jakarta",
+    title: "Ruang Diskusi: Berani Melangkah",
+    location: "Sekalong Dulur Kopi",
     time: "09.00 – 16.00 WIB",
     date: eventDate,
     storageKey: "ruangtumbuh_registrants_v1"

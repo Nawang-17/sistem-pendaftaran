@@ -130,7 +130,7 @@
     var url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
     var link = document.createElement("a");
     link.href = url;
-    link.download = "peserta-ruangtumbuh.csv";
+    link.download = "peserta-ruang-diskusi.csv";
     document.body.appendChild(link);
     link.click();
     link.remove();
