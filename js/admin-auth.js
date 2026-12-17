@@ -3,6 +3,7 @@
 
   var API_URL = "https://ruangtumbuh-api.nawangaditiya9ft.workers.dev/";
   var TOKEN_KEY = "ruangtumbuh_admin_token";
+  var DEMO_TOKEN = "ruangtumbuh_local_demo_admin";
   var dashboard = document.getElementById("admin-content");
 
   function returnToLogin(error) {
@@ -26,6 +27,15 @@
 
     if (!token) {
       window.location.replace("login.html");
+      return;
+    }
+
+    if (token === DEMO_TOKEN) {
+      if (!dashboard) {
+        returnToLogin(new Error("Elemen panel admin tidak ditemukan."));
+        return;
+      }
+      dashboard.hidden = false;
       return;
     }
 

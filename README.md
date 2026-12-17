@@ -20,10 +20,10 @@ Ubah nilai `title`, `location`, `time`, dan `date` pada `js/config.js`. Tanggal 
 - `pendaftaran.html` — formulir pendaftaran dengan validasi dan pencegahan email duplikat.
 - `sukses.html` — konfirmasi pendaftaran dan kode tiket.
 - `tiket.html` — tiket digital yang bisa dicetak atau disimpan sebagai PDF.
-- `login.html` — tampilan awal login admin; belum memverifikasi akun atau memanggil API.
+- `login.html` — login admin dengan akun demo lokal `admin@demo.local` / `AdminDemo2026`; akun lain tetap diverifikasi melalui API.
 - `admin.html` — pencarian peserta, check-in berdasarkan kode tiket, dan ekspor CSV.
 - Beranda dan panel admin menyediakan pilihan tema terang, gelap, atau mengikuti pengaturan sistem; preferensi disimpan di browser.
 
 ## Catatan penyimpanan
 
-Versi ini adalah demo front-end: data disimpan di `localStorage` browser, sehingga hanya tersedia pada browser dan perangkat yang sama. Panel admin belum memiliki autentikasi dan data tidak dibagikan antarperangkat. Untuk acara sungguhan, gunakan backend dan database serta tambahkan autentikasi admin dan perlindungan data peserta.
+Versi ini adalah demo front-end: data disimpan di `localStorage` browser, sehingga hanya tersedia pada browser dan perangkat yang sama. Akun demo diverifikasi di sisi browser dan bukan autentikasi yang aman; kredensialnya terlihat di source code. Jangan gunakan akun demo atau menyimpan data sensitif dengan panel ini untuk acara sungguhan. Gunakan backend dan database serta autentikasi admin yang aman.

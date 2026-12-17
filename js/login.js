@@ -3,6 +3,9 @@
 
   var API_URL = "https://ruangtumbuh-api.nawangaditiya9ft.workers.dev/";
   var TOKEN_KEY = "ruangtumbuh_admin_token";
+  var DEMO_EMAIL = "admin@demo.local";
+  var DEMO_PASSWORD = "AdminDemo2026";
+  var DEMO_TOKEN = "ruangtumbuh_local_demo_admin";
   var form = document.getElementById("login-form");
   var emailInput = document.getElementById("admin-email");
   var passwordInput = document.getElementById("admin-password");
@@ -77,7 +80,13 @@
     showMessage("Sedang memeriksa akun admin...");
 
     try {
-      var token = await sendLogin(emailInput.value.trim(), passwordInput.value);
+      var email = emailInput.value.trim();
+      var token;
+      if (email.toLowerCase() === DEMO_EMAIL && passwordInput.value === DEMO_PASSWORD) {
+        token = DEMO_TOKEN;
+      } else {
+        token = await sendLogin(email, passwordInput.value);
+      }
       sessionStorage.setItem(TOKEN_KEY, token);
       showMessage("Login berhasil. Mengalihkan...");
       window.location.assign("admin.html");
